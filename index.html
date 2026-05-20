@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CompliancePilot Lite</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f8f9fa; }
+        button { padding: 12px 24px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>CompliancePilot Lite</h1>
+    <button id="evidenceButton">Create Evidence</button>
+
+    <script>
+        document.getElementById('evidenceButton').addEventListener('click', async () => {
+            console.log("Button clicked - sending request...");
+            try {
+                const res = await fetch('/api/evidence', { method: 'POST' });
+                console.log("Response status:", res.status);
+                const data = await res.json();
+                console.log("Response data:", data);
+                alert(data.status === 'success' ? 'Success!' : 'Failed: ' + data.message);
+            } catch (e) {
+                console.error("Fetch error:", e);
+                alert('Network Error: ' + e);
+            }
+        });
+    </script>
+</body>
+</html>
