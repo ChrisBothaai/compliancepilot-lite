@@ -1,0 +1,20 @@
+[project]
+name = "income-engine"
+version = "0.1.0"
+description = "World-Class Agent Crew for R1M/month"
+requires-python = ">=3.12"
+dependencies = [
+    "crewai",
+    "fastapi",
+    "uvicorn",
+    "jinja2",
+    "python-dotenv",
+    "requests",
+    "firecrawl-py",
+    "supabase",
+    "pydantic-settings",
+    "sentry-sdk",
+]
+
+[tool.uv]
+dev-dependencies = []
